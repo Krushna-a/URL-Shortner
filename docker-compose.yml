@@ -1,0 +1,42 @@
+version: '3.9'
+
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+      - frontend
+
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/urlshortener
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - mongo
+      - redis
+    # Scale with: docker-compose up --scale backend=3
+
+  frontend:
+    build: ./frontend
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+
+volumes:
+  mongo_data:
+  redis_data:

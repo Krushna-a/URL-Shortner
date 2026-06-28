@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #fafafa;
+    color: #171717;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input, button, textarea {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .input {
+    @apply w-full bg-white border border-border rounded-md px-3 py-2.5 text-sm text-ink placeholder-muted
+           focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent transition-colors;
+  }
+
+  .btn-primary {
+    @apply w-full bg-ink text-white text-sm font-medium py-2.5 rounded-md
+           hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors;
+  }
+
+  .btn-ghost {
+    @apply text-sm text-muted hover:text-ink transition-colors;
+  }
+
+  .card {
+    @apply bg-card border border-border rounded-lg p-5;
+  }
+}
